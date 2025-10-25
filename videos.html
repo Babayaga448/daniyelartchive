@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>Video Speed-run - NFTDANIYEL'S ARTCHIVE</title>
+  <style>
+body {
+  background-color: #0E100F;
+  color: white;
+  font-family: 'Cinzel', serif;
+  margin: 0;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  font-family: 'Cinzel', serif;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  row-gap: 40px;
+  column-gap: 35px;
+  justify-content: center;
+}
+
+.video-container {
+  position: relative;
+  background: #FFFFFF;
+  padding: 0.3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.video-container:hover {
+  transform: scale(1.03);
+}
+
+.gallery-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.caption {
+  color: black;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+}
+
+.tape-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 420px;
+}
+
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+}
+
+.tape img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tape.tl {
+  top: -15px;
+  left: -15px;
+  transform: rotate(-8deg);
+}
+
+.tape.br {
+  bottom: -15px;
+  right: -15px;
+  transform: rotate(8deg);
+}
+
+#lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+#lightbox video {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+}
+
+#lightbox button {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  background: #732d91;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: 'Cormorant Garamond', serif;
+  color: #cccccc;
+  font-style: italic;
+  margin-top: -10px;
+  margin-bottom: 30px;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+.nav-left {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: #e060a8;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #8a1959;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: #8a1959;
+}
+
+.banner-container {
+  width: 100%;
+  margin: 20px 0 30px 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  max-width: 1920px;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: block;
+  margin: 0 auto;
+}
+
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #e060a8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 14px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s;
+}
+
+.music-toggle:hover {
+  background: #8a1959;
+}
+
+.custom-footer {
+  background-color: transparent;
+  text-align: center;
+  padding: 1rem 2rem;
+  margin-top: 2rem;
+  border-radius: 12px;
+  color: #78406B;
+  font-size: 0.9rem;
+}
+
+.custom-footer a {
+  color: #78406B;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.custom-footer a:hover {
+  text-decoration: underline;
+}
+
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(224, 96, 168, 0.8);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-left {
+    gap: 10px;
+  }
+  
+  .nav-btn {
+    font-size: 0.8rem;
+    padding: 8px 16px;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <div class="nav-buttons">
+    <div class="nav-left">
+      <a href="https://daniyelartchive.xyz/" class="nav-btn">Home</a>
+      <a href="#" class="nav-btn active">Video Speed-run</a>
+      <a href="https://daniyelartchive.xyz/about" class="nav-btn" target="_blank">About</a>
+    </div>
+    <a href="https://x.com/nftdaniyel" class="nav-btn" target="_blank">NFTDaniyel on X</a>
+  </div>
+
+  <audio id="bg-music" src="haven.mp3" loop></audio>
+  <button id="toggle-music" class="music-toggle">🔈</button>
+
+  <div class="gallery" id="gallery"></div>
+
+<div id="lightbox">
+  <video id="lightbox-video" controls>
+    <source id="lightbox-source" src="" type="video/quicktime">
+    Your browser does not support the video tag.
+  </video>
+  <a id="download-link" download><button>Download Video</button></a>
+</div>
+
+  <footer class="custom-footer">
+    Art by 
+    <a href="https://x.com/nftdaniyel" target="_blank">Nftdaniyel</a> 💜 Gallery by
+    <a href="https://x.com/Babayaga4487_" target="_blank">Babayaga</a>
+  </footer>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  const lightbox = document.getElementById('lightbox');
+  const bgMusic = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('toggle-music');
+
+  // Background music controls
+  window.addEventListener('load', async () => {
+    try {
+      await bgMusic.play();
+      toggleBtn.textContent = '🔊';
+    } catch (err) {
+      toggleBtn.textContent = '🔇';
+    }
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      toggleBtn.textContent = '🔊';
+    } else {
+      bgMusic.pause();
+      toggleBtn.textContent = '🔈';
+    }
+  });
+
+const videos = [
+  { id: '1117456847', hash: '', title: 'Speed-run #1' },
+  { id: '1117456737', hash: '', title: 'Speed-run #2' },
+  { id: '1117456659', hash: '', title: 'Speed-run #3' },
+  { id: '1117456510', hash: '', title: 'Speed-run #4' },
+  { id: '1117456382', hash: '', title: 'Speed-run #5' },
+  { id: '1117456183', hash: '', title: 'Speed-run #6' },
+  { id: '1117456005', hash: '', title: 'Speed-run #7' },
+  { id: '1117455849', hash: '', title: 'Speed-run #8' },
+  { id: '1117455766', hash: '', title: 'Speed-run #9' },
+  { id: '1117455621', hash: '', title: 'Speed-run #10' },
+  { id: '1117455466', hash: '', title: 'Speed-run #11' },
+  { id: '1117455363', hash: '', title: 'Speed-run #12' },
+  { id: '1117455174', hash: '', title: 'Speed-run #13' },
+  { id: '1117454973', hash: '', title: 'Speed-run #14' },
+  { id: '1117454808', hash: '', title: 'Speed-run #15' },
+  { id: '1117454714', hash: '', title: 'Speed-run #16' },
+  { id: '1117454569', hash: '', title: 'Speed-run #17' },
+  { id: '1117454434', hash: '', title: 'Speed-run #18' },
+  { id: '1117454381', hash: '', title: 'Speed-run #19' },
+  { id: '1117454313', hash: '', title: 'Speed-run #20' },
+  { id: '1117454246', hash: '', title: 'Speed-run #21' },
+  { id: '1117454175', hash: '', title: 'Speed-run #22' },
+  { id: '1117454074', hash: '', title: 'Speed-run #23' },
+  { id: '1117453980', hash: '', title: 'Speed-run #24' },
+  { id: '1117453890', hash: '', title: 'Speed-run #25' },
+  { id: '1117453802', hash: '', title: 'Speed-run #26' },
+  { id: '1117453714', hash: '', title: 'Speed-run #27' },
+  { id: '1117453622', hash: '', title: 'Speed-run #28' },
+  { id: '1117453483', hash: '', title: 'Speed-run #29' },
+  { id: '1117453352', hash: '', title: 'Speed-run #30' },
+  { id: '1117453258', hash: '', title: 'Speed-run #31' },
+  { id: '1117453142', hash: '', title: 'Speed-run #32' },
+  { id: '1117452997', hash: '', title: 'Speed-run #33' },
+  { id: '1117452895', hash: '', title: 'Speed-run #34' },
+  { id: '1117452843', hash: '', title: 'Speed-run #35' },
+  { id: '1117452736', hash: '', title: 'Speed-run #36' },
+  { id: '1117452665', hash: '', title: 'Speed-run #37' },
+  { id: '1117452533', hash: '', title: 'Speed-run #38' },
+  { id: '1117452401', hash: '', title: 'Speed-run #39' },
+  { id: '1117452314', hash: '', title: 'Speed-run #40' },
+  { id: '1117452121', hash: '', title: 'Speed-run #41' },
+  { id: '1117451962', hash: '', title: 'Speed-run #42' },
+  { id: '1117451807', hash: '', title: 'Speed-run #43' },
+  { id: '1117451617', hash: '', title: 'Speed-run #44' },
+  { id: '1117451437', hash: '', title: 'Speed-run #45' },
+  { id: '1117451251', hash: '', title: 'Speed-run #46' },
+  { id: '1117451041', hash: '', title: 'Speed-run #47' },
+  { id: '1117450941', hash: '', title: 'Speed-run #48' },
+  { id: '1117450860', hash: '', title: 'Speed-run #49' },
+  { id: '1117450748', hash: '', title: 'Speed-run #50' },
+  { id: '1117450662', hash: '', title: 'Speed-run #51' },
+  { id: '1117450557', hash: '', title: 'Speed-run #52' },
+  { id: '1117450448', hash: '', title: 'Speed-run #53' },
+  { id: '1117450363', hash: '', title: 'Speed-run #54' },
+  { id: '1117450295', hash: '', title: 'Speed-run #55' },
+  { id: '1117450176', hash: '', title: 'Speed-run #56' },
+  { id: '1117450078', hash: '', title: 'Speed-run #57' },
+  { id: '1117449857', hash: '', title: 'Speed-run #58' },
+  { id: '1117449739', hash: '', title: 'Speed-run #59' },
+  { id: '1117449534', hash: '', title: 'Speed-run #60' },
+  { id: '1117449325', hash: '', title: 'Speed-run #61' },
+  { id: '1117449153', hash: '', title: 'Speed-run #62' },
+  { id: '1117449078', hash: '', title: 'Speed-run #63' },
+  { id: '1117449002', hash: '', title: 'Speed-run #64' },
+  { id: '1117448921', hash: '', title: 'Speed-run #65' },
+  { id: '1117448837', hash: '', title: 'Speed-run #66' },
+  { id: '1117448716', hash: '', title: 'Speed-run #67' },
+  { id: '1117448572', hash: '', title: 'Speed-run #68' },
+  { id: '1117448441', hash: '', title: 'Speed-run #69' },
+  { id: '1117448333', hash: '', title: 'Speed-run #70' },
+  { id: '1117448227', hash: '', title: 'Speed-run #71' },
+  { id: '1117448083', hash: '', title: 'Speed-run #72' },
+  { id: '1117447866', hash: '', title: 'Speed-run #73' },
+  { id: '1117447688', hash: '', title: 'Speed-run #74' },
+  { id: '1117447540', hash: '', title: 'Speed-run #75' },
+  { id: '1117447453', hash: '', title: 'Speed-run #76' },
+  { id: '1117447348', hash: '', title: 'Speed-run #77' },
+  { id: '1117447282', hash: '', title: 'Speed-run #78' },
+  { id: '1117447151', hash: '', title: 'Speed-run #79' },
+  { id: '1117447038', hash: '', title: 'Speed-run #80' },
+  { id: '1117446922', hash: '', title: 'Speed-run #81' },
+  { id: '1117446725', hash: '', title: 'Speed-run #82' },
+  { id: '1117446545', hash: '', title: 'Speed-run #83' },
+  { id: '1117446368', hash: '', title: 'Speed-run #84' },
+  { id: '1117446293', hash: '', title: 'Speed-run #85' },
+  { id: '1117440266', hash: '', title: 'Speed-run #86' },
+  { id: '1117440062', hash: '', title: 'Speed-run #87' },
+  { id: '1117436209', hash: '', title: 'Speed-run #88' },
+  { id: '1117435985', hash: '', title: 'Speed-run #89' },
+  { id: '1117435702', hash: '', title: 'Speed-run #90' }
+];
+
+async function loadVideoGallery() {
+  for (let index = 0; index < videos.length; index++) {
+    const videoData = videos[index];
+    const wrapper = document.createElement('div');
+    wrapper.className = 'tape-wrapper';
+
+    const container = document.createElement('div');
+    container.className = 'video-container';
+
+    // Create thumbnail container
+    const thumbnailContainer = document.createElement('div');
+    thumbnailContainer.className = 'gallery-video';
+    thumbnailContainer.style.position = 'relative';
+    thumbnailContainer.style.cursor = 'pointer';
+    thumbnailContainer.style.overflow = 'hidden';
+
+    // Try to get Vimeo thumbnail
+    try {
+      const response = await fetch(`https://vimeo.com/api/v2/video/${videoData.id}.json`);
+      const data = await response.json();
+      const thumbnailUrl = data[0].thumbnail_large;
+
+      // Create thumbnail image
+      const thumbnail = document.createElement('img');
+      thumbnail.src = thumbnailUrl;
+      thumbnail.style.width = '100%';
+      thumbnail.style.height = '100%';
+      thumbnail.style.objectFit = 'cover';
+      thumbnail.style.borderRadius = '8px';
+      
+      thumbnailContainer.appendChild(thumbnail);
+    } catch (error) {
+      // Fallback to gradient if thumbnail fails
+      thumbnailContainer.style.background = 'linear-gradient(135deg, #e060a8, #732d91, #78406B)';
+      thumbnailContainer.style.display = 'flex';
+      thumbnailContainer.style.alignItems = 'center';
+      thumbnailContainer.style.justifyContent = 'center';
+      thumbnailContainer.style.color = 'white';
+      thumbnailContainer.style.fontSize = '18px';
+      thumbnailContainer.innerHTML = `#${index + 1}`;
+    }
+
+    // Add play overlay
+    const playOverlay = document.createElement('div');
+    playOverlay.style.position = 'absolute';
+    playOverlay.style.top = '50%';
+    playOverlay.style.left = '50%';
+    playOverlay.style.transform = 'translate(-50%, -50%)';
+    playOverlay.style.background = 'rgba(0, 0, 0, 0.7)';
+    playOverlay.style.borderRadius = '50%';
+    playOverlay.style.width = '60px';
+    playOverlay.style.height = '60px';
+    playOverlay.style.display = 'flex';
+    playOverlay.style.alignItems = 'center';
+    playOverlay.style.justifyContent = 'center';
+    playOverlay.style.color = 'white';
+    playOverlay.style.fontSize = '24px';
+    playOverlay.style.pointerEvents = 'none';
+    playOverlay.innerHTML = '▶';
+
+    thumbnailContainer.appendChild(playOverlay);
+
+    const caption = document.createElement('p');
+    caption.className = 'caption';
+    caption.textContent = videoData.title;
+
+    // Create tape elements
+    const tl = document.createElement('div');
+    tl.className = 'tape tl';
+    tl.innerHTML = '<img src="tape-tl.png" alt="tape top-left">';
+
+    const br = document.createElement('div');
+    br.className = 'tape br';
+    br.innerHTML = '<img src="tape-br.png" alt="tape bottom-right">';
+
+    // Assemble elements
+    container.appendChild(thumbnailContainer);
+    container.appendChild(caption);
+
+    wrapper.appendChild(tl);
+    wrapper.appendChild(br);
+    wrapper.appendChild(container);
+
+    // Click handler (keep your existing one)
+    wrapper.onclick = () => {
+      lightbox.style.display = 'flex';
+      lightbox.innerHTML = '<div style="color: white; font-size: 18px;">Loading video...</div>';
+      
+      const fullscreenIframe = document.createElement('iframe');
+      fullscreenIframe.src = `https://player.vimeo.com/video/${videoData.id}?autoplay=1&title=0&byline=0&portrait=0`;
+      fullscreenIframe.style.width = '90%';
+      fullscreenIframe.style.height = '80%';
+      fullscreenIframe.style.borderRadius = '12px';
+      fullscreenIframe.frameBorder = '0';
+      fullscreenIframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      fullscreenIframe.allowFullscreen = true;
+      
+      const showVideo = () => {
+        lightbox.innerHTML = '';
+        const closeBtn = document.createElement('button');
+        closeBtn.textContent = 'Close';
+        closeBtn.style.marginTop = '1rem';
+        closeBtn.style.padding = '10px 20px';
+        closeBtn.style.background = '#732d91';
+        closeBtn.style.border = 'none';
+        closeBtn.style.color = 'white';
+        closeBtn.style.fontWeight = 'bold';
+        closeBtn.style.borderRadius = '8px';
+        closeBtn.style.cursor = 'pointer';
+        
+        lightbox.appendChild(fullscreenIframe);
+        lightbox.appendChild(closeBtn);
+      };
+      
+      let loaded = false;
+      fullscreenIframe.onload = () => {
+        if (!loaded) {
+          loaded = true;
+          showVideo();
+        }
+      };
+      
+      setTimeout(() => {
+        if (!loaded) {
+          loaded = true;
+          showVideo();
+        }
+      }, 3000);
+    };
+
+    gallery.appendChild(wrapper);
+
+    // Small delay between API calls to avoid rate limiting
+    if (index < videos.length - 1) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+    }
+  }
+}
+
+  document.body.addEventListener('click', e => {
+    if (e.target.id === 'lightbox' || e.target.tagName === 'BUTTON') {
+      lightbox.style.display = 'none';
+      lightbox.innerHTML = '<div>Click outside to close</div>';
+    }
+  });
+
+  loadVideoGallery();
+</script></body>
+</html>

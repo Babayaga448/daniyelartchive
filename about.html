@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>About - NFTDANIYEL'S ARTCHIVE</title>
+  <style>
+body {
+  background-color: #0E100F;
+  color: white;
+  font-family: 'Cinzel', serif;
+  margin: 0;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  font-family: 'Cinzel', serif;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: 'Cormorant Garamond', serif;
+  color: #cccccc;
+  font-style: italic;
+  margin-top: -10px;
+  margin-bottom: 30px;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+.nav-left {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: #e060a8;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #8a1959;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: #8a1959;
+}
+
+.banner-container {
+  width: 100%;
+  margin: 20px 0 30px 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  max-width: 1920px;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: block;
+  margin: 0 auto;
+}
+
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #e060a8;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 14px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s;
+}
+
+.music-toggle:hover {
+  background: #8a1959;
+}
+
+.content-container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  line-height: 1.8;
+}
+
+.content-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #e060a8;
+  text-align: center;
+}
+
+.content-container h3 {
+  font-size: 1.3rem;
+  margin: 2rem 0 1rem 0;
+  color: #f0c0d0;
+}
+
+.content-container p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.content-container a {
+  color: #e060a8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.content-container a:hover {
+  color: #f0c0d0;
+  text-decoration: underline;
+}
+
+.custom-footer {
+  background-color: transparent;
+  text-align: center;
+  padding: 1rem 2rem;
+  margin-top: 2rem;
+  border-radius: 12px;
+  color: #78406B;
+  font-size: 0.9rem;
+}
+
+.custom-footer a {
+  color: #78406B;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.custom-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-left {
+    gap: 10px;
+  }
+  
+  .nav-btn {
+    font-size: 0.8rem;
+    padding: 8px 16px;
+  }
+
+  .content-container {
+    margin: 20px 10px;
+    padding: 25px;
+  }
+
+  .content-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .content-container h3 {
+    font-size: 1.2rem;
+  }
+
+  .content-container p {
+    font-size: 1rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="nav-buttons">
+    <div class="nav-left">
+      <a href="https://daniyelartchive.xyz/" class="nav-btn">Home</a>
+      <a href="https://daniyelartchive.xyz/videos" class="nav-btn" target="_blank">Video Speed-run</a>
+      <a href="#" class="nav-btn active">About</a>
+    </div>
+    <a href="https://x.com/nftdaniyel" class="nav-btn" target="_blank">NFTDaniyel on X</a>
+  </div>
+
+  <audio id="bg-music" src="haven.mp3" loop></audio>
+  <button id="toggle-music" class="music-toggle">🔈</button>
+
+  <div class="content-container">
+    <h2>About NFTDANIYEL</h2>
+    
+    <p>Welcome to my artchive - a digital sanctuary where creativity meets the vibrant world of the Monad community. Every piece you see here tells a story, captures a moment, or celebrates the spirit of our amazing community.</p>
+    
+    <h3>The Journey</h3>
+    <p>What started as simple sketches has evolved into a daily practice of documenting and celebrating the lore, characters, and moments that make our community special.</p>
+    
+    <h3>The Art</h3>
+    <p>My style blends traditional techniques with digital innovation, always aiming to capture not just the visual essence but the emotional core of each subject. From community members, inside jokes, or significant moments in our journey, every piece is crafted with attention to detail and genuine care.</p>
+    
+    <h3>The Community</h3>
+    <p>None of this would be possible without the incredible Monad community. Your support, feedback, and endless creativity inspire every stroke of my brush. This artchive is as much yours as it is mine.</p>
+    
+    <h3>Connect With Me</h3>
+    <p>Follow my journey on <a href="https://x.com/nftdaniyel" target="_blank">X (Twitter)</a> for daily updates, work-in-progress shots, and behind-the-scenes content. I love connecting with fellow artists and community members!</p>
+    
+    <p>Thank you for being part of this artistic adventure. Here's to many more drawings, stories, and memories to come! 💜</p>
+  </div>
+
+  <footer class="custom-footer">
+    Art by 
+    <a href="https://x.com/nftdaniyel" target="_blank">Nftdaniyel</a> 💜 Gallery by
+    <a href="https://x.com/Babayaga4487_" target="_blank">Babayaga</a>
+  </footer>
+
+  <script>
+    const bgMusic = document.getElementById('bg-music');
+    const toggleBtn = document.getElementById('toggle-music');
+
+    window.addEventListener('load', async () => {
+      try {
+        await bgMusic.play();
+        toggleBtn.textContent = '🔊';
+      } catch (err) {
+        toggleBtn.textContent = '🔇';
+      }
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        toggleBtn.textContent = '🔊';
+      } else {
+        bgMusic.pause();
+        toggleBtn.textContent = '🔈';
+      }
+    });
+  </script>
+</body>
+</html>

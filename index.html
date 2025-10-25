@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel&display=swap" rel="stylesheet">
+  <title>NFTDANIYEL’S ARTCHIVE</title>
+  <style>
+body {
+  background-color: #0E100F;
+  color: white;
+  font-family: 'Cinzel', serif;
+  margin: 0;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  font-family: 'Cinzel', serif;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  row-gap: 40px;
+  column-gap: 35px;
+  justify-content: center;
+}
+
+.image-container {
+  position: relative;
+  background: #FFFFFF;
+  padding: 0.3rem;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.image-container:hover {
+  transform: scale(1.03);
+}
+
+.gallery-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.caption {
+  color: black;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: bold;
+  font-size: 0.95rem;
+  word-wrap: break-word;
+}
+
+.tape-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 220px;
+}
+
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 60px;
+  height: 60px;
+}
+
+.tape img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tape.tl {
+  top: -15px;
+  left: -15px;
+  transform: rotate(-8deg);
+}
+
+.tape.br {
+  bottom: -15px;
+  right: -15px;
+  transform: rotate(8deg);
+}
+
+#lightbox {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 10;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border-radius: 12px;
+}
+
+#lightbox button {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  background: #732d91;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  font-family: 'Cormorant Garamond', serif;
+  color: #cccccc;
+  font-style: italic;
+  margin-top: -10px;
+  margin-bottom: 30px;
+}
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #78406B;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  padding: 12px 14px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s;
+}
+
+.music-toggle:hover {
+  background: #8a1959;
+}
+
+.custom-footer {
+  background-color: transparent;
+  text-align: center;
+  padding: 1rem 2rem;
+  margin-top: 2rem;
+  border-radius: 12px;
+  color: #78406B;
+  font-size: 0.9rem;
+}
+
+.custom-footer a {
+  color: #78406B;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.custom-footer a:hover {
+  text-decoration: underline;
+}
+
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  gap: 15px;
+}
+
+.nav-left {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  background: #78406B;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-family: 'Cinzel', serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: #8a1959;
+  transform: translateY(-2px);
+}
+
+.banner-container {
+  width: 100%;
+  margin: 20px 0 30px 0;
+}
+
+.banner-img {
+  width: 100%;
+  height: auto;
+  max-width: 1920px;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .nav-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-left {
+    gap: 10px;
+  }
+  
+  .nav-btn {
+    font-size: 0.8rem;
+    padding: 8px 16px;
+  }
+}
+  </style>
+</head>
+<body>
+  <audio id="bg-music" src="haven.mp3" loop></audio>
+
+<button id="toggle-music" class="music-toggle">🔈</button>
+
+<div class="nav-buttons">
+  <div class="nav-left">
+    <a href="https://daniyelartchive.xyz/videos" class="nav-btn" target="_blank">Video Speed-run</a>
+    <a href="https://daniyelartchive.xyz/about" class="nav-btn" target="_blank">About</a>
+  </div>
+  <a href="https://x.com/nftdaniyel" class="nav-btn" target="_blank">NFTDaniyel on X</a>
+</div>
+
+<div class="banner-container">
+  <img src="banner.png" alt="Banner" class="banner-img">
+</div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div id="lightbox">
+    <img id="lightbox-img" src="">
+    <a id="download-link" download><button>Download Image</button></a>
+  </div>
+
+<footer class="custom-footer">
+Art by 
+<a href="https://x.com/nftdaniyel" target="_blank">Nftdaniyel</a> 💜 Gallery by
+<a href="https://x.com/Babayaga4487_" target="_blank">Babayaga</a>
+</footer>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js'
+
+    const supabaseUrl = 'https://qtzllxvshgfhbsffkpnh.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0emxseHZzaGdmaGJzZmZrcG5oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTIzMzA5NjYsImV4cCI6MjA2NzkwNjk2Nn0.yNpuvAuviO6wBx-9Jerb9Rom9QAfxsWZPjCJBLdnR9s';
+    const supabase = createClient(supabaseUrl, supabaseKey);
+
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const downloadLink = document.getElementById('download-link');
+      const bgMusic = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('toggle-music');
+
+  window.addEventListener('load', async () => {
+    try {
+      await bgMusic.play();
+      toggleBtn.textContent = '🔊';
+    } catch (err) {
+      toggleBtn.textContent = '🔇';
+    }
+  });
+
+  toggleBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play();
+      toggleBtn.textContent = '🔊';
+    } else {
+      bgMusic.pause();
+      toggleBtn.textContent = '🔈';
+    }
+  });
+
+    async function loadGallery() {
+      const { data: artworks, error } = await supabase
+        .from('artworks')
+        .select('*')
+        .order('created_at', { ascending: true });
+        console.log("Fetched artworks:", artworks);
+
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      artworks.forEach((art, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'tape-wrapper';
+
+        const container = document.createElement('div');
+        container.className = 'image-container';
+
+
+        const img = document.createElement('img');
+        img.src = art.url;
+        img.className = 'gallery-img';
+        img.alt = art.title || `NFTDaniyel Artchive #${index + 1}`;
+
+        const caption = document.createElement('p');
+        caption.className = 'caption';
+        caption.textContent = art.title || `NFTDaniyel Artchive #${index + 1}`;
+
+        const tl = document.createElement('div');
+        tl.className = 'tape tl';
+        tl.innerHTML = '<img src="tape-tl.png" alt="tape top-left" />';
+
+        const br = document.createElement('div');
+        br.className = 'tape br';
+        br.innerHTML = '<img src="tape-br.png" alt="tape bottom-right" />';
+
+wrapper.innerHTML = "";
+wrapper.className = 'tape-wrapper';
+
+container.appendChild(img);
+container.appendChild(caption);
+
+tl.innerHTML = '<img src="tape-tl.png" alt="tape top-left">';
+br.innerHTML = '<img src="tape-br.png" alt="tape bottom-right">';
+
+wrapper.appendChild(tl);
+wrapper.appendChild(br);
+wrapper.appendChild(container);
+
+wrapper.onclick = () => {
+  lightbox.style.display = 'flex';
+  lightboxImg.src = art.url;
+  downloadLink.href = art.url;
+};
+
+gallery.appendChild(wrapper);
+      });
+    }
+
+    document.body.addEventListener('click', e => {
+      if (e.target.id === 'lightbox' || e.target.tagName === 'BUTTON') {
+        lightbox.style.display = 'none';
+        lightboxImg.src = '';
+      }
+    });
+
+    loadGallery();
+  </script>
+</body>
+</html>
